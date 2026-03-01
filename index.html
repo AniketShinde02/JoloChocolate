@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOLO DARK | Hottest Chocolate Challenge</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Creepster&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Noise Overlay -->
+    <div id="noise-overlay"></div>
+
+    <nav id="navbar">
+        <div class="logo">JOLO CHOCOLATE</div>
+        <div class="nav-links">
+            <a href="#hero">HOME</a>
+            <a href="#product-focus">CHALLENGE</a>
+            <a href="#heat-meter">HEAT</a>
+            <a href="#origin-story">STORY</a>
+            <a href="#contact">CONTACT</a>
+        </div>
+        <div class="nav-cta">
+            <button class="btn-dare">DARE TO TRY</button>
+        </div>
+        <!-- Hamburger for mobile -->
+        <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- Full-screen mobile nav overlay -->
+    <div class="mobile-nav-overlay" id="mobile-nav-overlay">
+        <button class="mobile-nav-close" id="mobile-nav-close" aria-label="Close menu">&times;</button>
+        <nav class="mobile-nav-links">
+            <a href="#hero" class="mobile-nav-link">HOME</a>
+            <a href="#product-focus" class="mobile-nav-link">CHALLENGE</a>
+            <a href="#heat-meter" class="mobile-nav-link">HEAT</a>
+            <a href="#origin-story" class="mobile-nav-link">STORY</a>
+            <a href="#contact" class="mobile-nav-link">CONTACT</a>
+        </nav>
+        <button class="btn-dare mobile-nav-cta">DARE TO TRY</button>
+    </div>
+
+    <main>
+        <!-- Section 1: Hero Frame Sequence -->
+        <section id="hero">
+            <!-- Layer 1 (Deepest): Ember/particle canvas — floats on air, zero DOM cost -->
+            <canvas id="ember-canvas"></canvas>
+
+            <!-- Layer 2: The hero frame sequence, wrapped for cursor-tilt gravity -->
+            <div id="hero-tilt-wrapper">
+                <div class="hero-canvas-container">
+                    <canvas id="hero-canvas"></canvas>
+                </div>
+            </div>
+
+            <!-- Layer 3: Red vignette overlay — frames the scene -->
+            <div class="vignette"></div>
+
+            <!-- Layer 4 (Surface): UI copy — lives in its own Z-plane above everything -->
+            <div class="hero-content">
+                <!--
+                  Z-DEPTH HEADLINE SYSTEM:
+                  line-1 (HOTTEST)     → deep plane — starts far, zooms in
+                  line-2 (CHOCOLATE)   → mid plane   — the anchor
+                  line-3 (CHALLENGE.)  → fore plane  — pushes toward viewer
+                -->
+                <h1 class="headline" id="main-headline">
+                    <span class="line-1" data-depth="deep">HOTTEST</span>
+                    <span class="line-2" data-depth="mid">CHOCOLATE</span>
+                    <span class="line-3" data-depth="fore">CHALLENGE.</span>
+                </h1>
+
+                <!-- Right-side tagline stats -->
+                <div class="hero-tagline">
+                    <p class="stats">2.2 MILLION SHU.</p>
+                    <p class="stats">ONE CHOCOLATE.</p>
+                    <p class="stats">INFINITE REGRET.</p>
+                    <p class="sub-stats">Carolina Reaper × Trinidad Scorpion × Dark Chocolate</p>
+                </div>
+
+                <!-- Bottom-center scroll invitation -->
+                <div class="scroll-indicator" id="scroll-indicator">
+                    <span class="scroll-dot"></span>
+                    <span class="scroll-label">DARE TO SCROLL</span>
+                </div>
+
+                <!-- Bottom-right social signal -->
+                <div class="hot-badge" id="hot-badge">
+                    <span class="badge-dot"></span>
+                    HOT SELLING
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Product Focus (3D Rotating Box) -->
+        <section id="product-focus">
+            <!-- Massive background text -->
+            <div class="massive-bg-text">THE CHALLENGE</div>
+            
+            <div class="product-container">
+                <div class="glow-orb"></div>
+                <div id="rotation-stack">
+                    <img class="rot-frame active" src="product-rotation/rot_000.png" alt="Angle 1">
+                    <img class="rot-frame" src="product-rotation/rot_045.png" alt="Angle 2">
+                    <img class="rot-frame" src="product-rotation/rot_090.png" alt="Angle 3">
+                    <img class="rot-frame" src="product-rotation/rot_135.png" alt="Angle 4">
+                    <img class="rot-frame" src="product-rotation/rot_180.png" alt="Angle 5">
+                    <img class="rot-frame" src="product-rotation/rot_225.png" alt="Angle 6">
+                    <img class="rot-frame" src="product-rotation/rot_270.png" alt="Angle 7">
+                    <img class="rot-frame" src="product-rotation/rot_315.png" alt="Angle 8">
+                </div>
+            </div>
+            
+            <div class="warning-labels">
+                <div class="danger-stamp">
+                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12,2C6.48,2 2,6.48 2,12C2,17.52 6.48,22 12,22C17.52,22 22,17.52 22,12C22,6.48 17.52,2 12,2M13,16H11V14H13V16M13,12H11V7H13V12Z"/></svg>
+                    WEAR GLOVES BEFORE HANDLING
+                </div>
+                <div class="danger-stamp">
+                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 21H23M12 6L19.53 19H4.47M11 10V14H13V10M11 16V18H13V16"/></svg>
+                    DO NOT TOUCH EYES
+                </div>
+                <div class="danger-stamp">
+                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M11,15H13V17H11V15M11,7H13V13H11V7M12,2C6.47,2 2,6.5 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20Z"/></svg>
+                    KEEP AWAY FROM CHILDREN
+                </div>
+                <div class="danger-stamp">
+                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M13,14H11V9H13M13,18H11V16H13M1,21H23L12,2L1,21Z"/></svg>
+                    2.2M SHU — YOU HAVE BEEN WARNED
+                </div>
+                <div class="danger-stamp">
+                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12C4,13.85 4.63,15.55 5.68,16.91L16.91,5.68C15.55,4.63 13.85,4 12,4M12,20A8,8 0 0,0 20,12C20,10.15 19.37,8.45 18.32,7.09L7.09,18.32C8.45,19.37 10.15,20 12,20Z"/></svg>
+                    NOT RESPONSIBLE FOR YOUR LIFE
+                </div>
+            </div>
+
+            <div class="ingredient-cards">
+                <div class="card" data-shu="2.2M SHU">
+                    <img src="images/ingredients/Ingredrient_reaper.jpg" class="card-bg-img" alt="">
+                    <div class="card-inner">
+                        <h3>CAROLINA REAPER</h3>
+                        <p>Hottest Pepper on Earth</p>
+                    </div>
+                </div>
+                <div class="card" data-shu="2.0M SHU">
+                    <img src="images/ingredients/ingredient_scorpion.png" class="card-bg-img" alt="">
+                    <div class="card-inner">
+                        <h3>TRINIDAD SCORPION</h3>
+                        <p>Nature's Weapon</p>
+                    </div>
+                </div>
+                <div class="card" data-shu="PURE DARK">
+                    <img src="images/ingredients/ingredient_chocolate.png" class="card-bg-img" alt="">
+                    <div class="card-inner">
+                        <h3>DARK CHOCOLATE</h3>
+                        <p>The Mask for the Monster</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Heat Meter — THE REACTOR CORE -->
+        <section id="heat-meter">
+            <!-- Section header — explains what this is -->
+            <div class="hm-header">
+                <p class="hm-overline">SCOVILLE HEAT UNITS</p>
+                <h2 class="hm-title">THE HEAT<br><span class="hm-title-fire">REACTOR</span></h2>
+            </div>
+
+            <!-- Left panel — scroll-synced dynamic description -->
+            <div class="hm-left-panel">
+                <div class="hm-phase-label" id="hm-phase-label">PHASE 01</div>
+                <p class="hm-phase-text" id="hm-phase-text">
+                    Capsaicin molecules are binding to your TRPV1 pain receptors. Your body doesn't know what hit it yet.
+                </p>
+                <div class="hm-phase-bar">
+                    <div class="hm-phase-bar-fill" id="hm-phase-bar-fill"></div>
+                </div>
+            </div>
+
+            <!-- Right panel — static brand copy -->
+            <div class="hm-right-panel">
+                <p class="hm-right-stat"><span class="hm-right-num">2.2M</span><br>SCOVILLE UNITS</p>
+                <p class="hm-right-stat"><span class="hm-right-num">3×</span><br>HOTTER THAN REAPER</p>
+                <p class="hm-right-desc">Scroll to feel the heat build. Most people tap out before 1M.</p>
+            </div>
+
+            <!-- White flash bang at 2.2M SHU -->
+            <div class="white-flash-bang"></div>
+
+            <!-- Canvas particle firestorm layer -->
+            <canvas id="reactor-particles"></canvas>
+
+            <!-- Screen crack fractures at high heat -->
+            <svg class="screen-cracks" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+                <path class="crack-line c1" d="M960,540 L1050,420 L1120,350 L1250,280 L1400,200 L1600,100" />
+                <path class="crack-line c2" d="M960,540 L870,430 L780,340 L650,250 L500,150 L320,50" />
+                <path class="crack-line c3" d="M960,540 L1080,600 L1200,680 L1350,780 L1500,900 L1700,1020" />
+                <path class="crack-line c4" d="M960,540 L850,630 L750,730 L600,850 L420,950 L200,1060" />
+                <path class="crack-line c5" d="M960,540 L960,400 L960,280 L970,140 L975,0" />
+                <path class="crack-line c6" d="M960,540 L960,680 L955,800 L950,950 L948,1080" />
+            </svg>
+
+            <!-- The Reactor Core Structure -->
+            <div class="reactor-core">
+                <!-- SVG Circular Gauge -->
+                <svg class="reactor-gauge" viewBox="0 0 400 400">
+                    <!-- Outer track ring (dim) -->
+                    <circle class="gauge-track" cx="200" cy="200" r="180" />
+                    <!-- Active fill ring (animated) -->
+                    <circle class="gauge-fill" cx="200" cy="200" r="180" />
+                    <!-- Inner pulse ring -->
+                    <circle class="gauge-pulse" cx="200" cy="200" r="150" />
+                    <!-- Innermost glow ring -->
+                    <circle class="gauge-glow" cx="200" cy="200" r="120" />
+                </svg>
+
+                <!-- Counter in the centre of the reactor -->
+                <div class="reactor-counter">
+                    <div class="reactor-label" id="reactor-label">INITIALIZING</div>
+                    <div class="reactor-number" id="reactor-number">
+                        <span id="shu-counter">0</span>
+                    </div>
+                    <div class="reactor-unit">SHU</div>
+                </div>
+
+                <!-- Heartbeat pulse ring (CSS animated) -->
+                <div class="heartbeat-ring"></div>
+            </div>
+
+            <!-- Milestone flash warnings -->
+            <div class="milestone-flash" id="milestone-500k" data-value="500K SHU">⚡ 500K SHU — CAPSAICIN DETECTED</div>
+            <div class="milestone-flash" id="milestone-1m" data-value="1M SHU">🔥 1M SHU — PAIN THRESHOLD EXCEEDED</div>
+            <div class="milestone-flash" id="milestone-1-5m" data-value="1.5M SHU">💀 1.5M SHU — SCORPION PEPPER TERRITORY</div>
+            <div class="milestone-flash" id="milestone-2m" data-value="2M SHU">☢️ 2M SHU — CAROLINA REAPER ENGAGED</div>
+
+            <!-- Scoville Comparison Scale -->
+            <div class="scoville-scale">
+                <div class="scale-label">SCOVILLE HEAT SCALE</div>
+                <div class="scale-track">
+                    <div class="scale-fill" id="scale-fill"></div>
+                    <!-- Markers -->
+                    <div class="scale-marker" style="left:5%"><span>JALAPEÑO</span><span class="m-val">8K</span></div>
+                    <div class="scale-marker" style="left:28%"><span>HABANERO</span><span class="m-val">350K</span></div>
+                    <div class="scale-marker" style="left:55%"><span>GHOST</span><span class="m-val">1M</span></div>
+                    <div class="scale-marker" style="left:78%"><span>SCORPION</span><span class="m-val">2M</span></div>
+                    <div class="scale-marker" style="left:95%"><span class="reaper-mark">REAPER ☠️</span><span class="m-val">2.2M</span></div>
+                </div>
+                <div class="scale-cursor" id="scale-cursor"></div>
+            </div>
+
+            <!-- Bottom status bar -->
+            <div class="reactor-status-bar">
+                <div class="reactor-status-fill" id="reactor-status-fill"></div>
+            </div>
+        </section>
+
+        <!-- ════════════════════════════════════════════════════════
+             Section 4: ORIGIN STORY — Sticky Scroll 2-Column Bento
+             ════════════════════════════════════════════════════════ -->
+        <section id="origin-story">
+            <div class="origin-container">
+                <!-- Left: Sticky Narrative -->
+                <div class="origin-left">
+                    <div class="chapter-marker left-align">
+                        <span class="chapter-line"></span>
+                        <span class="chapter-num">CHAPTER IV</span>
+                    </div>
+
+                    <h2 class="story-headline">BORN IN HELL.</h2>
+
+                    <p class="story-body">
+                        Forged from the darkest cocoa and the world's most unforgiving peppers.
+                        This isn't a snack. It's an <strong>endurance test</strong> — a ritual of fire
+                        that separates the bold from the broken.
+                    </p>
+
+                    <div class="story-quote">
+                        "We didn't create a chocolate.<br>We created a <em>weapon</em>."
+                    </div>
+                </div>
+
+                <!-- Right: Bento Grid Ingredients -->
+                <div class="origin-right bento-grid">
+                    <!-- Card 1 (Large, spans left side) -->
+                    <div class="ing-card bento-large">
+                        <img src="./images/ingredients/Ingredrient_reaper.jpg" alt="Carolina Reaper" class="ing-img">
+                        <div class="ing-overlay"></div>
+                        <div class="ing-content">
+                            <div class="ing-tag">01 / APEX PREDATOR</div>
+                            <h3 class="ing-title">CAROLINA REAPER</h3>
+                            <div class="ing-shu">2.2 MILLION SHU</div>
+                            <p class="ing-desc">The Guinness World Record holder. Pure agony.</p>
+                        </div>
+                        <div class="ing-glare"></div>
+                    </div>
+
+                    <!-- Card 2 (Top Right) -->
+                    <div class="ing-card bento-small top-right">
+                        <img src="./images/ingredients/ingredient_scorpion.png" alt="Trinidad Scorpion" class="ing-img transparent-img">
+                        <div class="ing-overlay dark-back"></div>
+                        <div class="ing-content">
+                            <div class="ing-tag">02 / LINGERING DOOM</div>
+                            <h3 class="ing-title">SCORPION</h3>
+                            <div class="ing-shu">2.0M SHU</div>
+                            <p class="ing-desc">A delayed, creeping burn that strikes when you least expect it.</p>
+                        </div>
+                        <div class="ing-glare"></div>
+                    </div>
+
+                    <!-- Card 3 (Bottom Right) -->
+                    <div class="ing-card bento-small bottom-right">
+                        <img src="./images/ingredients/ingredient_chocolate.png" alt="Dark Chocolate" class="ing-img transparent-img choc-img">
+                        <div class="ing-overlay dark-back"></div>
+                        <div class="ing-content">
+                            <div class="ing-tag">03 / THE FALSE PROMISE</div>
+                            <h3 class="ing-title">70% COCOA</h3>
+                            <div class="ing-shu">THE MASK</div>
+                            <p class="ing-desc">Rich, premium dark chocolate designed to deceive your senses.</p>
+                        </div>
+                        <div class="ing-glare"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ════════════════════════════════════════════════════════
+             Section BRAND: THE CREATORS (Our Story)
+             ════════════════════════════════════════════════════════ -->
+        <section id="brand-story">
+            
+            <!-- Infinite Marquee Warning -->
+            <div class="marquee-warning">
+                <div class="marquee-track">
+                    <span>WARNING: JOLO CHOCOLATE IS COMING TO THE USA <svg class="inline-skull" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2C8.13 2 5 5.13 5 9C5 10.6 5.5 12.08 6.34 13.27C6.09 14.07 5.75 14.82 5.3 15.5C4.7 14.71 4.31 13.73 4.14 12.67C3.15 13.28 2.5 14.36 2.5 15.5C2.5 17.43 4.07 19 6 19H7.5V20.5A1.5 1.5 0 0 0 9 22H11V20H13V22H15A1.5 1.5 0 0 0 16.5 20.5V19H18C19.93 19 21.5 17.43 21.5 15.5C21.5 14.36 20.85 13.28 19.86 12.67C19.69 13.73 19.3 14.71 18.7 15.5C18.25 14.82 17.91 14.07 17.66 13.27C18.5 12.08 19 10.6 19 9C19 5.13 15.87 2 12 2M8.5 8A1.5 1.5 0 0 1 10 9.5A1.5 1.5 0 0 1 8.5 11A1.5 1.5 0 0 1 7 9.5A1.5 1.5 0 0 1 8.5 8M15.5 8A1.5 1.5 0 0 1 17 9.5A1.5 1.5 0 0 1 15.5 11A1.5 1.5 0 0 1 14 9.5A1.5 1.5 0 0 1 15.5 8M12 13.5C12.55 13.5 13 13.95 13 14.5C13 15.05 12.55 15.5 12 15.5C11.45 15.5 11 15.05 11 14.5C11 13.95 11.45 13.5 12 13.5"/></svg> WARNING: MULTIPLE CASUALTIES EXPECTED <svg class="inline-skull" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2C8.13 2 5 5.13 5 9C5 10.6 5.5 12.08 6.34 13.27C6.09 14.07 5.75 14.82 5.3 15.5C4.7 14.71 4.31 13.73 4.14 12.67C3.15 13.28 2.5 14.36 2.5 15.5C2.5 17.43 4.07 19 6 19H7.5V20.5A1.5 1.5 0 0 0 9 22H11V20H13V22H15A1.5 1.5 0 0 0 16.5 20.5V19H18C19.93 19 21.5 17.43 21.5 15.5C21.5 14.36 20.85 13.28 19.86 12.67C19.69 13.73 19.3 14.71 18.7 15.5C18.25 14.82 17.91 14.07 17.66 13.27C18.5 12.08 19 10.6 19 9C19 5.13 15.87 2 12 2M8.5 8A1.5 1.5 0 0 1 10 9.5A1.5 1.5 0 0 1 8.5 11A1.5 1.5 0 0 1 7 9.5A1.5 1.5 0 0 1 8.5 8M15.5 8A1.5 1.5 0 0 1 17 9.5A1.5 1.5 0 0 1 15.5 11A1.5 1.5 0 0 1 14 9.5A1.5 1.5 0 0 1 15.5 8M12 13.5C12.55 13.5 13 13.95 13 14.5C13 15.05 12.55 15.5 12 15.5C11.45 15.5 11 15.05 11 14.5C11 13.95 11.45 13.5 12 13.5"/></svg> </span>
+                    <span>WARNING: JOLO CHOCOLATE IS COMING TO THE USA <svg class="inline-skull" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2C8.13 2 5 5.13 5 9C5 10.6 5.5 12.08 6.34 13.27C6.09 14.07 5.75 14.82 5.3 15.5C4.7 14.71 4.31 13.73 4.14 12.67C3.15 13.28 2.5 14.36 2.5 15.5C2.5 17.43 4.07 19 6 19H7.5V20.5A1.5 1.5 0 0 0 9 22H11V20H13V22H15A1.5 1.5 0 0 0 16.5 20.5V19H18C19.93 19 21.5 17.43 21.5 15.5C21.5 14.36 20.85 13.28 19.86 12.67C19.69 13.73 19.3 14.71 18.7 15.5C18.25 14.82 17.91 14.07 17.66 13.27C18.5 12.08 19 10.6 19 9C19 5.13 15.87 2 12 2M8.5 8A1.5 1.5 0 0 1 10 9.5A1.5 1.5 0 0 1 8.5 11A1.5 1.5 0 0 1 7 9.5A1.5 1.5 0 0 1 8.5 8M15.5 8A1.5 1.5 0 0 1 17 9.5A1.5 1.5 0 0 1 15.5 11A1.5 1.5 0 0 1 14 9.5A1.5 1.5 0 0 1 15.5 8M12 13.5C12.55 13.5 13 13.95 13 14.5C13 15.05 12.55 15.5 12 15.5C11.45 15.5 11 15.05 11 14.5C11 13.95 11.45 13.5 12 13.5"/></svg> WARNING: MULTIPLE CASUALTIES EXPECTED <svg class="inline-skull" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2C8.13 2 5 5.13 5 9C5 10.6 5.5 12.08 6.34 13.27C6.09 14.07 5.75 14.82 5.3 15.5C4.7 14.71 4.31 13.73 4.14 12.67C3.15 13.28 2.5 14.36 2.5 15.5C2.5 17.43 4.07 19 6 19H7.5V20.5A1.5 1.5 0 0 0 9 22H11V20H13V22H15A1.5 1.5 0 0 0 16.5 20.5V19H18C19.93 19 21.5 17.43 21.5 15.5C21.5 14.36 20.85 13.28 19.86 12.67C19.69 13.73 19.3 14.71 18.7 15.5C18.25 14.82 17.91 14.07 17.66 13.27C18.5 12.08 19 10.6 19 9C19 5.13 15.87 2 12 2M8.5 8A1.5 1.5 0 0 1 10 9.5A1.5 1.5 0 0 1 8.5 11A1.5 1.5 0 0 1 7 9.5A1.5 1.5 0 0 1 8.5 8M15.5 8A1.5 1.5 0 0 1 17 9.5A1.5 1.5 0 0 1 15.5 11A1.5 1.5 0 0 1 14 9.5A1.5 1.5 0 0 1 15.5 8M12 13.5C12.55 13.5 13 13.95 13 14.5C13 15.05 12.55 15.5 12 15.5C11.45 15.5 11 15.05 11 14.5C11 13.95 11.45 13.5 12 13.5"/></svg> </span>
+                    <span>WARNING: JOLO CHOCOLATE IS COMING TO THE USA <svg class="inline-skull" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2C8.13 2 5 5.13 5 9C5 10.6 5.5 12.08 6.34 13.27C6.09 14.07 5.75 14.82 5.3 15.5C4.7 14.71 4.31 13.73 4.14 12.67C3.15 13.28 2.5 14.36 2.5 15.5C2.5 17.43 4.07 19 6 19H7.5V20.5A1.5 1.5 0 0 0 9 22H11V20H13V22H15A1.5 1.5 0 0 0 16.5 20.5V19H18C19.93 19 21.5 17.43 21.5 15.5C21.5 14.36 20.85 13.28 19.86 12.67C19.69 13.73 19.3 14.71 18.7 15.5C18.25 14.82 17.91 14.07 17.66 13.27C18.5 12.08 19 10.6 19 9C19 5.13 15.87 2 12 2M8.5 8A1.5 1.5 0 0 1 10 9.5A1.5 1.5 0 0 1 8.5 11A1.5 1.5 0 0 1 7 9.5A1.5 1.5 0 0 1 8.5 8M15.5 8A1.5 1.5 0 0 1 17 9.5A1.5 1.5 0 0 1 15.5 11A1.5 1.5 0 0 1 14 9.5A1.5 1.5 0 0 1 15.5 8M12 13.5C12.55 13.5 13 13.95 13 14.5C13 15.05 12.55 15.5 12 15.5C11.45 15.5 11 15.05 11 14.5C11 13.95 11.45 13.5 12 13.5"/></svg> WARNING: MULTIPLE CASUALTIES EXPECTED <svg class="inline-skull" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2C8.13 2 5 5.13 5 9C5 10.6 5.5 12.08 6.34 13.27C6.09 14.07 5.75 14.82 5.3 15.5C4.7 14.71 4.31 13.73 4.14 12.67C3.15 13.28 2.5 14.36 2.5 15.5C2.5 17.43 4.07 19 6 19H7.5V20.5A1.5 1.5 0 0 0 9 22H11V20H13V22H15A1.5 1.5 0 0 0 16.5 20.5V19H18C19.93 19 21.5 17.43 21.5 15.5C21.5 14.36 20.85 13.28 19.86 12.67C19.69 13.73 19.3 14.71 18.7 15.5C18.25 14.82 17.91 14.07 17.66 13.27C18.5 12.08 19 10.6 19 9C19 5.13 15.87 2 12 2M8.5 8A1.5 1.5 0 0 1 10 9.5A1.5 1.5 0 0 1 8.5 11A1.5 1.5 0 0 1 7 9.5A1.5 1.5 0 0 1 8.5 8M15.5 8A1.5 1.5 0 0 1 17 9.5A1.5 1.5 0 0 1 15.5 11A1.5 1.5 0 0 1 14 9.5A1.5 1.5 0 0 1 15.5 8M12 13.5C12.55 13.5 13 13.95 13 14.5C13 15.05 12.55 15.5 12 15.5C11.45 15.5 11 15.05 11 14.5C11 13.95 11.45 13.5 12 13.5"/></svg> </span>
+                    <span>WARNING: JOLO CHOCOLATE IS COMING TO THE USA <svg class="inline-skull" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2C8.13 2 5 5.13 5 9C5 10.6 5.5 12.08 6.34 13.27C6.09 14.07 5.75 14.82 5.3 15.5C4.7 14.71 4.31 13.73 4.14 12.67C3.15 13.28 2.5 14.36 2.5 15.5C2.5 17.43 4.07 19 6 19H7.5V20.5A1.5 1.5 0 0 0 9 22H11V20H13V22H15A1.5 1.5 0 0 0 16.5 20.5V19H18C19.93 19 21.5 17.43 21.5 15.5C21.5 14.36 20.85 13.28 19.86 12.67C19.69 13.73 19.3 14.71 18.7 15.5C18.25 14.82 17.91 14.07 17.66 13.27C18.5 12.08 19 10.6 19 9C19 5.13 15.87 2 12 2M8.5 8A1.5 1.5 0 0 1 10 9.5A1.5 1.5 0 0 1 8.5 11A1.5 1.5 0 0 1 7 9.5A1.5 1.5 0 0 1 8.5 8M15.5 8A1.5 1.5 0 0 1 17 9.5A1.5 1.5 0 0 1 15.5 11A1.5 1.5 0 0 1 14 9.5A1.5 1.5 0 0 1 15.5 8M12 13.5C12.55 13.5 13 13.95 13 14.5C13 15.05 12.55 15.5 12 15.5C11.45 15.5 11 15.05 11 14.5C11 13.95 11.45 13.5 12 13.5"/></svg> WARNING: MULTIPLE CASUALTIES EXPECTED <svg class="inline-skull" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2C8.13 2 5 5.13 5 9C5 10.6 5.5 12.08 6.34 13.27C6.09 14.07 5.75 14.82 5.3 15.5C4.7 14.71 4.31 13.73 4.14 12.67C3.15 13.28 2.5 14.36 2.5 15.5C2.5 17.43 4.07 19 6 19H7.5V20.5A1.5 1.5 0 0 0 9 22H11V20H13V22H15A1.5 1.5 0 0 0 16.5 20.5V19H18C19.93 19 21.5 17.43 21.5 15.5C21.5 14.36 20.85 13.28 19.86 12.67C19.69 13.73 19.3 14.71 18.7 15.5C18.25 14.82 17.91 14.07 17.66 13.27C18.5 12.08 19 10.6 19 9C19 5.13 15.87 2 12 2M8.5 8A1.5 1.5 0 0 1 10 9.5A1.5 1.5 0 0 1 8.5 11A1.5 1.5 0 0 1 7 9.5A1.5 1.5 0 0 1 8.5 8M15.5 8A1.5 1.5 0 0 1 17 9.5A1.5 1.5 0 0 1 15.5 11A1.5 1.5 0 0 1 14 9.5A1.5 1.5 0 0 1 15.5 8M12 13.5C12.55 13.5 13 13.95 13 14.5C13 15.05 12.55 15.5 12 15.5C11.45 15.5 11 15.05 11 14.5C11 13.95 11.45 13.5 12 13.5"/></svg> </span>
+                </div>
+            </div>
+            <div class="brand-glow-bg"></div>
+
+            <!-- Mission & Vision Layout -->
+            <div class="story-mission-vision">
+                <div class="smv-col">
+                    <h2 class="smv-title">Miss<span class="jolo-red">ion</span></h2>
+                    <p class="smv-text">To engineer the spiciest, most punishing snacks on Earth. We aren't doing this for flavor. We are doing this to push human endurance to the absolute limit. You have been warned.</p>
+                </div>
+                
+                <div class="smv-center">
+                    <div class="smv-product-showcase">
+                        <img src="images/ingredients/chocolate_complete.png" alt="Jolo Chocolate Skull" class="product-skull-img" />
+                        <div class="smv-challenge">#LAST<span>CHOCOLATE</span>CHALLENGE</div>
+                    </div>
+                </div>
+
+                <div class="smv-col">
+                    <h2 class="smv-title">Vis<span class="jolo-red">ion</span></h2>
+                    <p class="smv-text">Creating a global cult of pain seekers. A community bound by the fire of the Carolina Reaper and the agony of the Scorpion pepper. We envision a world where the weak fear us.</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ════════════════════════════════════════════════════════
+             Section 5: THE FALLEN — War Memorial Casualty Wall
+             ════════════════════════════════════════════════════════ -->
+        <section id="reactions">
+            <div class="fallen-bg-text">SURVIVORS: 0</div>
+
+            <div class="fallen-header">
+                <div class="fallen-line"></div>
+                <h2>THE FALLEN</h2>
+                <p class="fallen-subtitle">Real testimonies. Real pain. No survivors.</p>
+                <div class="fallen-line"></div>
+            </div>
+
+            <!-- Kill counter -->
+            <div class="kill-counter">
+                <span class="kill-number" id="kill-count">0</span>
+                <span class="kill-label">PEOPLE DESTROYED</span>
+            </div>
+
+            <!-- Dome Gallery — replaces old masonry cards -->
+            <!-- Images: images/testimonials/victim-01.jpg … victim-08.jpg -->
+            <!-- Reviews: js/testimonials.js → TESTIMONIAL_DATA array     -->
+            <div id="dome-gallery-root"></div>
+        </section>
+
+        <!-- ════════════════════════════════════════════════════════
+             Section 6: CONTACT — Accept Your Fate + Contact Form
+             ════════════════════════════════════════════════════════ -->
+        <section id="dark-cta">
+            <div class="wormhole-bg"></div>
+
+            <div class="cta-split">
+                <!-- Left: The Challenge CTA -->
+                <div class="cta-left">
+                    <div class="chapter-marker">
+                        <span class="chapter-line"></span>
+                        <span class="chapter-num">FINAL STAND</span>
+                        <span class="chapter-line"></span>
+                    </div>
+                    <h2 class="typewriter-text">ACCEPT YOUR FATE</h2>
+                    <p class="cta-description">
+                        You've seen the heat. You've read the warnings. You've heard the screams.
+                        The only question left: <strong>Are you brave enough?</strong>
+                    </p>
+                    <div class="cta-spotlight">
+                        <button class="btn-dare huge">TAKE THE CHALLENGE</button>
+                    </div>
+                    <div class="cta-social">
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.8,5.8 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.8,5.8 0 0,1 7.8,2M7.6,4A3.6,3.6 0 0,0 4,7.6V16.4C4,18.39 5.61,20 7.6,20H16.4A3.6,3.6 0 0,0 20,16.4V7.6C20,5.61 18.39,4 16.4,4H7.6M17.25,5.5A1.25,1.25 0 0,1 18.5,6.75A1.25,1.25 0 0,1 17.25,8A1.25,1.25 0 0,1 16,6.75A1.25,1.25 0 0,1 17.25,5.5M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9Z"/></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="YouTube">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10,15L15.19,12L10,9V15M21.56,7.17C21.69,7.64 21.78,8.27 21.84,9.07C21.91,9.87 21.94,10.56 21.94,11.16L22,12C22,14.19 21.84,15.8 21.56,16.83C21.31,17.73 20.73,18.31 19.83,18.56C19.36,18.69 18.5,18.78 17.18,18.84C15.88,18.91 14.69,18.94 13.59,18.94L12,19C7.81,19 5.2,18.84 4.17,18.56C3.27,18.31 2.69,17.73 2.44,16.83C2.31,16.36 2.22,15.73 2.16,14.93C2.09,14.13 2.06,13.44 2.06,12.84L2,12C2,9.81 2.16,8.2 2.44,7.17C2.69,6.27 3.27,5.69 4.17,5.44C4.64,5.31 5.5,5.22 6.82,5.16C8.12,5.09 9.31,5.06 10.41,5.06L12,5C16.19,5 18.8,5.16 19.83,5.44C20.73,5.69 21.31,6.27 21.56,7.17Z"/></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.46,6C21.69,6.35 20.86,6.58 20,6.69C20.88,6.16 21.56,5.32 21.88,4.31C21.05,4.81 20.13,5.16 19.16,5.36C18.37,4.5 17.26,4 16,4C13.65,4 11.73,5.92 11.73,8.29C11.73,8.63 11.77,8.96 11.84,9.27C8.28,9.09 5.11,7.38 3,4.79C2.63,5.42 2.42,6.16 2.42,6.94C2.42,8.43 3.17,9.75 4.33,10.5C3.62,10.5 2.96,10.3 2.38,10C2.38,10 2.38,10 2.38,10.03C2.38,12.11 3.86,13.85 5.82,14.24C5.46,14.34 5.08,14.39 4.69,14.39C4.42,14.39 4.15,14.36 3.89,14.31C4.43,16 6,17.26 7.89,17.29C6.43,18.45 4.58,19.13 2.56,19.13C2.22,19.13 1.88,19.11 1.54,19.07C3.44,20.29 5.7,21 8.12,21C16,21 20.33,14.46 20.33,8.79C20.33,8.6 20.33,8.42 20.32,8.23C21.16,7.63 21.88,6.87 22.46,6Z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right: Contact Form -->
+                <div class="cta-right" id="contact">
+                    <h3 class="form-title">GET IN TOUCH</h3>
+                    <p class="form-subtitle">Bulk orders, sponsorships, or just to tell us you survived.</p>
+                    <form class="contact-form" id="contact-form" onsubmit="return false;">
+                        <div class="form-group">
+                            <input type="text" id="contact-name" placeholder=" " required autocomplete="off">
+                            <label for="contact-name">YOUR NAME</label>
+                            <div class="input-glow"></div>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="contact-email" placeholder=" " required autocomplete="off">
+                            <label for="contact-email">EMAIL</label>
+                            <div class="input-glow"></div>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="contact-message" rows="4" placeholder=" " required></textarea>
+                            <label for="contact-message">YOUR MESSAGE</label>
+                            <div class="input-glow"></div>
+                        </div>
+                        <button type="submit" class="btn-dare form-submit">
+                            SEND IT 🔥
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="footer">
+        <p>&copy; 2026 JOLO CHOCOLATE. ALL RIGHTS RESERVED. EAT AT YOUR OWN RISK.</p>
+    </footer>
+
+    <!-- Lenis Smooth Scroll (local — no CDN dependency) -->
+    <script src="js/vendor/lenis.min.js"></script>
+
+    <!-- GSAP / ScrollTrigger (local — no CDN dependency) -->
+    <script src="js/vendor/gsap.min.js"></script>
+    <script src="js/vendor/ScrollTrigger.min.js"></script>
+    
+    <!-- Dome Gallery Testimonials (standalone component) -->
+    <script src="js/testimonials.js"></script>
+
+    <!-- Custom APP logic -->
+    <script src="js/app.js"></script>
+
+    <!-- Global SVG Noise Filter (Provides the gritty film-grain overlay) -->
+    <svg style="display:none;">
+        <filter id="noiseFilter">
+            <feTurbulence type="fractalNoise" baseFrequency="0.6" stitchTiles="stitch"/>
+        </filter>
+    </svg>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+    "buildCommand": null,
+    "outputDirectory": ".",
+    "installCommand": "echo 'No install needed — pure static site'",
+    "framework": null
+}

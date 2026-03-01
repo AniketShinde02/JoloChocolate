@@ -1,0 +1,13 @@
+{
+  "name": "jolo-chocolate",
+  "version": "1.0.0",
+  "description": "JOLO DARK — Hottest Chocolate Challenge. Premium scroll-animated landing page.",
+  "author": "JinWoo",
+  "license": "ISC",
+  "scripts": {
+    "dev": "npx http-server -p 8080 -o"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
